@@ -78,8 +78,21 @@ nav.main .btn{min-height:44px;padding:0 18px;font-size:15px}
 .chip:hover{border-color:var(--signal)}
 .chip[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:var(--paper)}
 .chip:disabled{opacity:.35;cursor:not-allowed}
-.day-chip small{display:block;font-size:12px;color:var(--mute);font-weight:400}
-.day-chip[aria-pressed="true"] small{color:#e9e4ff}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.cal-title{font:700 20px var(--disp);letter-spacing:-.01em}
+.cal-nav{display:flex;gap:8px}
+.cal-nav button{width:44px;height:44px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--paper);font:600 18px var(--body);cursor:pointer}
+.cal-nav button:hover{border-color:var(--signal);color:var(--signal)}
+.cal-nav button:disabled{opacity:.35;cursor:not-allowed}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cal-dow{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:center;padding:6px 0}
+.cal-day{min-height:52px;border-radius:14px;border:1px solid var(--line2);background:transparent;color:var(--paper);font:500 15px var(--body);cursor:pointer}
+.cal-day:hover{border-color:var(--signal)}
+.cal-day[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:var(--paper)}
+.cal-day:disabled{opacity:.35;cursor:not-allowed}
+.cal-day.weekend{color:var(--mute)}
+.cal-day.today{border-color:var(--signal)}
+.cal-blank{visibility:hidden}
 label{display:block;font:600 14px var(--body);margin:0 0 6px}
 .field{margin-bottom:16px}
 input,textarea{width:100%;min-height:52px;border:1px solid var(--line2);background:var(--ink);color:var(--paper);padding:0 20px;font:16px var(--body)}
@@ -153,8 +166,16 @@ footer a{color:var(--soft)}
       <div class="card" id="bookCard">
         <span class="step">Step 1 · Pick a day</span>
         <h2>What day works?</h2>
-        <p>Next two weeks, Monday to Friday. We're closed Saturday and Sunday.</p>
-        <div class="chips" id="dayChips" role="group" aria-label="Pick a day"></div>
+        <p>Tap a weekday — flip through the next 3 months to book ahead. We're closed Saturday and Sunday.</p>
+        <div class="cal-head">
+          <p class="cal-title" id="calTitle"></p>
+          <div class="cal-nav">
+            <button type="button" id="calPrev" aria-label="Previous month">&larr;</button>
+            <button type="button" id="calNext" aria-label="Next month">&rarr;</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calGrid" role="group" aria-label="Pick a day"></div>
+        <p class="hint">Greyed-out days are past days or weekends — we're closed Saturday and Sunday.</p>
 
         <div style="height:24px"></div>
         <span class="step">Step 2 · Pick a time</span>
@@ -247,7 +268,6 @@ footer a{color:var(--soft)}
   var SLOT_END_MIN = 20 * 60 + 30;  /* last start 8:30 PM */
   var SLOT_STEP_MIN = 30;
 
-  var dayChips = document.getElementById('dayChips');
   var timeChips = document.getElementById('timeChips');
   var pickedLine = document.getElementById('pickedLine');
   var pickedText = document.getElementById('pickedText');
@@ -280,36 +300,98 @@ footer a{color:var(--soft)}
     errLine.classList.toggle('show', !!msg);
   }
 
-  /* --- Days: next 14 calendar days, Mon–Fri only --- */
+  /* --- Calendar: flip through the current month + next 2 months, weekdays only --- */
   var now = new Date();
-  var days = [];
-  for (var i = 0; i < 14 && days.length < 10; i++) {
-    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-    var dow = d.getDay();
-    if (dow === 0 || dow === 6) continue;
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var MIN_MONTH = new Date(today.getFullYear(), today.getMonth(), 1);
+  var MAX_MONTH = new Date(today.getFullYear(), today.getMonth() + 2, 1);
+  var viewYear = today.getFullYear(), viewMonth = today.getMonth();
+  var calGrid = document.getElementById('calGrid');
+  var calTitle = document.getElementById('calTitle');
+  var calPrev = document.getElementById('calPrev');
+  var calNext = document.getElementById('calNext');
+  function dayHasSlots(d){
     if (sameDay(d, now)) {
-      /* today only if a slot is still open (last start 8:30 PM, need 30 min notice) */
       var nowMin = now.getHours() * 60 + now.getMinutes();
-      if (nowMin >= SLOT_END_MIN - 30) continue;
+      return nowMin < SLOT_END_MIN - 30;
     }
-    days.push(d);
+    return true;
   }
-  days.forEach(function(d){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'chip day-chip';
-    b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = DAYS[d.getDay()].slice(0,3) + ' ' + d.getDate() + '<small>' + MONTHS[d.getMonth()].slice(0,3) + '</small>';
-    b.addEventListener('click', function(){
-      Array.prototype.forEach.call(dayChips.children, function(c){ c.setAttribute('aria-pressed','false'); });
-      b.setAttribute('aria-pressed','true');
-      selectedDay = d;
-      buildTimes();
-      updatePicked();
-      setErr('');
+  function renderCalendar(){
+    calTitle.textContent = MONTHS[viewMonth] + ' ' + viewYear;
+    calPrev.disabled = (viewYear === MIN_MONTH.getFullYear() && viewMonth === MIN_MONTH.getMonth());
+    calNext.disabled = (viewYear === MAX_MONTH.getFullYear() && viewMonth === MAX_MONTH.getMonth());
+    calGrid.innerHTML = '';
+    ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function(dow){
+      var h = document.createElement('div');
+      h.className = 'cal-dow';
+      h.textContent = dow;
+      calGrid.appendChild(h);
     });
-    dayChips.appendChild(b);
+    var first = new Date(viewYear, viewMonth, 1);
+    var startCol = (first.getDay() + 6) % 7; /* Monday-first grid */
+    for (var i = 0; i < startCol; i++) {
+      var blank = document.createElement('div');
+      blank.className = 'cal-blank';
+      calGrid.appendChild(blank);
+    }
+    var daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    for (var day = 1; day <= daysInMonth; day++) {
+      (function(dayNum){
+        var d = new Date(viewYear, viewMonth, dayNum);
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cal-day';
+        b.textContent = dayNum;
+        b.setAttribute('aria-pressed', (selectedDay && sameDay(d, selectedDay)) ? 'true' : 'false');
+        b.setAttribute('aria-label', fmtDay(d));
+        var dow = d.getDay();
+        var weekend = (dow === 0 || dow === 6);
+        if (weekend) b.classList.add('weekend');
+        if (sameDay(d, today)) b.classList.add('today');
+        if (d < today || weekend || !dayHasSlots(d)) {
+          b.disabled = true;
+          b.title = weekend ? 'Closed Saturday and Sunday' : (d < today ? 'Past day' : 'No times left today');
+        }
+        b.addEventListener('click', function(){
+          Array.prototype.forEach.call(calGrid.querySelectorAll('.cal-day'), function(c){ c.setAttribute('aria-pressed','false'); });
+          b.setAttribute('aria-pressed','true');
+          selectedDay = d;
+          buildTimes();
+          updatePicked();
+          setErr('');
+        });
+        calGrid.appendChild(b);
+      })(day);
+    }
+  }
+  calPrev.addEventListener('click', function(){
+    if (viewMonth === 0) { viewMonth = 11; viewYear--; } else { viewMonth--; }
+    renderCalendar();
   });
+  calNext.addEventListener('click', function(){
+    if (viewMonth === 11) { viewMonth = 0; viewYear++; } else { viewMonth++; }
+    renderCalendar();
+  });
+  renderCalendar();
+  /* pre-select the first bookable weekday in the current month so times show right away */
+  (function(){
+    var d = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    var last = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+    while (d <= last) {
+      var dow = d.getDay();
+      if (dow !== 0 && dow !== 6 && dayHasSlots(d)) {
+        selectedDay = d;
+        buildTimes();
+        updatePicked();
+        Array.prototype.forEach.call(calGrid.querySelectorAll('.cal-day'), function(c){
+          if (c.textContent === String(d.getDate())) c.setAttribute('aria-pressed','true');
+        });
+        return;
+      }
+      d.setDate(d.getDate() + 1);
+    }
+  })();
 
   /* --- Times: 9:00 AM – 8:30 PM, every 30 min --- */
   function buildTimes(){
@@ -342,8 +424,7 @@ footer a{color:var(--soft)}
       timeChips.appendChild(p);
     }
   }
-  /* pre-select the first day so times show right away */
-  if (dayChips.children.length) dayChips.children[0].click();
+  /* pre-select happens in the calendar block above, so times show right away */
 
   /* --- Send --- */
   function bookingLines(){
