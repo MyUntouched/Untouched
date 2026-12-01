@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a free 10-minute chat — Untouched | Small Business Services in Oshawa &amp; Durham Region</title>
+<meta name="description" content="Book a free 10-minute chat with Untouched. We look at your Google page, your reviews and your socials, and show you the 2–3 things we'd fix first. No pitch, no prices on the page — we talk about those on the call.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Copied from the live site (index-no-prices.html) so this page matches it exactly. */
+:root{
+  --ink:#0F100D; --ink2:#1A1C17; --line:#2C2F27; --line2:#3A3D33;
+  --paper:#F3F0E7; --soft:#C9C6BA; --mute:#A9A79C; --signal:#a78bfa; --fill:#7c3aed; --fill2:#6d28d9;
+  --disp:'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
+  --body:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --head:68px; --max:1200px; --r:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--signal)}
+a:hover{color:var(--paper)}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:6px}
+.skip{position:fixed;left:12px;top:calc(var(--head) + 8px);z-index:300;background:var(--fill);color:var(--paper);padding:0;border-radius:999px;font-weight:600;width:2px;height:2px;overflow:hidden;white-space:nowrap}
+.skip:focus{width:auto;height:auto;padding:10px 16px;overflow:visible;white-space:normal}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.03em;margin:0;line-height:.98;color:var(--paper)}
+h2{font-size:clamp(38px,5.4vw,64px)}
+h3{font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.08}
+p{margin:0}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--soft);line-height:1.5;max-width:600px}
+.lead b{color:var(--paper)}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.eyebrow.sig{color:var(--signal)}
+
+/* buttons — same as the site */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 16px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-sig{background:var(--fill);color:var(--paper)}
+.btn-sig:hover{background:var(--fill2);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--paper);border-color:var(--line2)}
+.btn-ghost:hover{border-color:var(--paper);color:var(--paper)}
+.btn-block{width:100%}
+.row-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* progress + header — same as the site */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:120}
+.progress span{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--fill),var(--signal));transform-origin:0 50%;transform:scaleX(0)}
+header.site{position:sticky;top:0;z-index:100;height:var(--head);background:rgba(15,16,13,.88);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.site.scrolled{border-color:var(--line)}
+header.site .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-size:24px;letter-spacing:-.02em;color:var(--paper);text-decoration:none}
+.logo b{color:var(--signal)}
+.logo:hover{color:var(--paper)}
+.logo img{display:block;height:34px;width:auto}
+nav.main{display:flex;align-items:center;gap:26px}
+nav.main a:not(.btn){color:var(--soft);text-decoration:none;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
+nav.main a:not(.btn):hover,nav.main a.on{color:var(--paper);border-color:var(--fill)}
+nav.main .btn{min-height:44px;padding:0 18px;font-size:15px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--paper);align-items:center;justify-content:center;cursor:pointer}
+.mobile-nav{display:none}
+
+/* page */
+.hero{position:relative;padding:clamp(48px,7vw,96px) 0 88px;overflow:hidden}
+.glow{position:absolute;right:-10vw;top:-20vw;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(closest-side,rgba(124,58,237,.18),transparent 70%);pointer-events:none;z-index:-1}
+.hero h1{font-size:clamp(38px,5.4vw,64px);margin:20px 0 24px}
+.hero .lead{margin-bottom:8px}
+.note{color:var(--mute);font-size:14px;margin:0 0 32px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.4vw,44px);margin-bottom:20px}
+.card h2{font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0 0 6px}
+.card p{margin:0 0 18px;color:var(--soft);font-size:15px}
+.step{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--signal);text-transform:uppercase;display:block;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:0}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--paper);font:500 15px var(--body);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip:hover{border-color:var(--signal)}
+.chip[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:var(--paper)}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.day-chip small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.day-chip[aria-pressed="true"] small{color:#e9e4ff}
+label{display:block;font:600 14px var(--body);margin:0 0 6px}
+.field{margin-bottom:16px}
+input,textarea{width:100%;min-height:52px;border:1px solid var(--line2);background:var(--ink);color:var(--paper);padding:0 20px;font:16px var(--body)}
+input{border-radius:999px}
+textarea{border-radius:var(--r);padding:16px 20px;min-height:96px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--mute)}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.err{display:none;color:#fda4af;font-size:14px;margin:8px 0 0}
+.err.show{display:block}
+.picked{font-size:15px;color:var(--soft);margin:12px 0 0}
+.picked b{color:var(--paper)}
+.done{display:none}
+.done.show{display:block}
+.done h2{font-size:clamp(24px,2.6vw,30px);margin:0 0 8px}
+.done p{color:var(--soft);margin:0 0 16px}
+footer{padding:40px 0 110px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a{color:var(--soft)}
+@media (max-width:960px){
+  :root{--head:62px}
+  .wrap{padding:0 20px}
+  nav.main{display:none}
+  .menu-btn{display:flex}
+  .mobile-nav{position:fixed;inset:var(--head) 0 auto 0;z-index:99;background:var(--ink);border-bottom:1px solid var(--line);padding:12px 20px 24px;flex-direction:column;gap:4px}
+  .mobile-nav.open{display:flex}
+  .mobile-nav a:not(.btn){color:var(--paper);text-decoration:none;font:700 24px/1 var(--disp);padding:14px 0;border-bottom:1px solid var(--line)}
+  .mobile-nav .btn{margin-top:14px}
+  .hero{padding:48px 0 64px}
+  body{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="prog"></span></div>
+
+<header class="site" id="siteHeader">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Untouched — back to the site"><img src="untouched-mark.png" alt="Untouched logo" width="34" height="34"><span>UNTOUCHED</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html#full-service">Services</a>
+      <a href="index.html#pricing">Packages</a>
+      <a href="index.html#start">How it starts</a>
+      <a href="index.html#web">Chat assistant</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+  <a href="index.html#full-service">Services</a>
+  <a href="index.html#pricing">Packages</a>
+  <a href="index.html#start">How it starts</a>
+  <a href="index.html#web">Chat assistant</a>
+</nav>
+
+<main id="main">
+  <section class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="eyebrow sig">Free 10-minute chat</p>
+      <h1>Book a free 10-minute chat.</h1>
+      <p class="lead">A phone call, 10 minutes. We look at your <b>Google page, your reviews and your socials</b>, and show you the <b>2–3 things we'd fix first</b>. No pitch. You decide from there — free, whether you hire us or not.</p>
+      <p class="note">Pick a day and a time below, then send it. Samuel confirms by text or email within a day. All times are Eastern Time. We talk prices on the call — there are none on this page.</p>
+
+      <div class="card" id="bookCard">
+        <span class="step">Step 1 · Pick a day</span>
+        <h2>What day works?</h2>
+        <p>Next two weeks, Monday to Friday. We're closed Saturday and Sunday.</p>
+        <div class="chips" id="dayChips" role="group" aria-label="Pick a day"></div>
+
+        <div style="height:24px"></div>
+        <span class="step">Step 2 · Pick a time</span>
+        <h2>What time?</h2>
+        <p>10-minute chats, Monday to Friday, 9:00 AM to 8:30 PM.</p>
+        <div class="chips" id="timeChips" role="group" aria-label="Pick a time"></div>
+        <p class="picked" id="pickedLine" hidden>Your pick: <b id="pickedText"></b></p>
+
+        <div style="height:24px"></div>
+        <span class="step">Step 3 · Your details</span>
+        <h2>Where do we reach you?</h2>
+        <p>We only use these to confirm your chat.</p>
+        <div class="field">
+          <label for="fName">Your name</label>
+          <input id="fName" type="text" autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="fShop">Shop name</label>
+          <input id="fShop" type="text" autocomplete="organization" placeholder="Your shop">
+        </div>
+        <div class="field">
+          <label for="fPhone">Phone</label>
+          <input id="fPhone" type="tel" autocomplete="tel" placeholder="(289) 555-0100">
+        </div>
+        <div class="field">
+          <label for="fEmail">Email <span style="color:var(--mute);font-weight:400">(optional)</span></label>
+          <input id="fEmail" type="email" autocomplete="email" placeholder="you@yourshop.ca">
+        </div>
+        <div class="field">
+          <label for="fHelp">What do you want help with? <span style="color:var(--mute);font-weight:400">(optional)</span></label>
+          <textarea id="fHelp" placeholder="e.g. Google page is out of date, reviews going unanswered…"></textarea>
+        </div>
+        <p class="err" id="errLine" role="alert"></p>
+        <div class="row-btns">
+          <button class="btn btn-sig btn-block" id="sendBtn" type="button">Send booking by email</button>
+        </div>
+        <p class="hint">Sending opens your email app with the booking already written — just press send. Nothing is stored on this page.</p>
+      </div>
+
+      <div class="card done" id="doneCard">
+        <h2>Thanks — it's ready to send.</h2>
+        <p id="doneText">Your email app should have opened with the booking already written. Just press send, and Samuel will confirm by text or email within a day.</p>
+        <p><b style="color:var(--paper)" id="donePick"></b></p>
+        <div class="row-btns">
+          <a class="btn btn-sig" id="textBtn" href="#">Text it to Samuel instead</a>
+          <a class="btn btn-ghost" href="tel:+12899281647">Call (289) 928-1647</a>
+        </div>
+        <p class="hint">If your email app didn't open, email <a href="mailto:samuelyorke@myuntouched.com">samuelyorke@myuntouched.com</a> or text (289) 928-1647 with your name, your shop, and your preferred day and time.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b style="color:var(--paper)">UNTOUCHED.</b> Small business services, handled. · Oshawa · Durham &amp; the GTA</span>
+    <span>© 2026 Untouched. All rights reserved. <a href="index.html">Back to the site ↑</a></span>
+    <span><a href="https://www.instagram.com/myuntouched_/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/1448886848306420" target="_blank" rel="noopener">Facebook</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* header progress + scrolled border + mobile menu — same as the site */
+  var prog = document.getElementById('prog'), header = document.getElementById('siteHeader');
+  var menuBtn = document.getElementById('menuBtn'), mobileNav = document.getElementById('mobileNav');
+  function onScroll(){
+    var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    if (prog) prog.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
+    if (header) header.classList.toggle('scrolled', y > 10);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener('click', function(){
+      var open = mobileNav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mobileNav.addEventListener('click', function(e){
+      if (e.target && e.target.tagName === 'A') {
+        mobileNav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var SLOT_START_MIN = 9 * 60;      /* 9:00 AM */
+  var SLOT_END_MIN = 20 * 60 + 30;  /* last start 8:30 PM */
+  var SLOT_STEP_MIN = 30;
+
+  var dayChips = document.getElementById('dayChips');
+  var timeChips = document.getElementById('timeChips');
+  var pickedLine = document.getElementById('pickedLine');
+  var pickedText = document.getElementById('pickedText');
+  var errLine = document.getElementById('errLine');
+  var selectedDay = null;   /* Date at midnight */
+  var selectedTime = null;  /* '10:30 AM' */
+
+  function fmtDay(d){
+    return DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate();
+  }
+  function fmtTime(mins){
+    var h = Math.floor(mins / 60), m = mins % 60;
+    var ap = h >= 12 ? 'PM' : 'AM';
+    var hh = h % 12; if (hh === 0) hh = 12;
+    return hh + ':' + (m < 10 ? '0' + m : m) + ' ' + ap;
+  }
+  function sameDay(a, b){
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+  function updatePicked(){
+    if (selectedDay && selectedTime) {
+      pickedText.textContent = fmtDay(selectedDay) + ' at ' + selectedTime + ' (Eastern Time)';
+      pickedLine.hidden = false;
+    } else {
+      pickedLine.hidden = true;
+    }
+  }
+  function setErr(msg){
+    errLine.textContent = msg || '';
+    errLine.classList.toggle('show', !!msg);
+  }
+
+  /* --- Days: next 14 calendar days, Mon–Fri only --- */
+  var now = new Date();
+  var days = [];
+  for (var i = 0; i < 14 && days.length < 10; i++) {
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    var dow = d.getDay();
+    if (dow === 0 || dow === 6) continue;
+    if (sameDay(d, now)) {
+      /* today only if a slot is still open (last start 8:30 PM, need 30 min notice) */
+      var nowMin = now.getHours() * 60 + now.getMinutes();
+      if (nowMin >= SLOT_END_MIN - 30) continue;
+    }
+    days.push(d);
+  }
+  days.forEach(function(d){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip day-chip';
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = DAYS[d.getDay()].slice(0,3) + ' ' + d.getDate() + '<small>' + MONTHS[d.getMonth()].slice(0,3) + '</small>';
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(dayChips.children, function(c){ c.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      selectedDay = d;
+      buildTimes();
+      updatePicked();
+      setErr('');
+    });
+    dayChips.appendChild(b);
+  });
+
+  /* --- Times: 9:00 AM – 8:30 PM, every 30 min --- */
+  function buildTimes(){
+    timeChips.innerHTML = '';
+    selectedTime = null;
+    var isToday = selectedDay && sameDay(selectedDay, now);
+    var nowMin = now.getHours() * 60 + now.getMinutes();
+    for (var m = SLOT_START_MIN; m <= SLOT_END_MIN; m += SLOT_STEP_MIN) {
+      if (isToday && m <= nowMin + 30) continue;
+      (function(mins){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.setAttribute('aria-pressed', 'false');
+        b.textContent = fmtTime(mins);
+        b.addEventListener('click', function(){
+          Array.prototype.forEach.call(timeChips.children, function(c){ c.setAttribute('aria-pressed','false'); });
+          b.setAttribute('aria-pressed','true');
+          selectedTime = fmtTime(mins);
+          updatePicked();
+          setErr('');
+        });
+        timeChips.appendChild(b);
+      })(m);
+    }
+    if (!timeChips.children.length) {
+      var p = document.createElement('p');
+      p.className = 'hint';
+      p.textContent = 'No times left that day — pick another day.';
+      timeChips.appendChild(p);
+    }
+  }
+  /* pre-select the first day so times show right away */
+  if (dayChips.children.length) dayChips.children[0].click();
+
+  /* --- Send --- */
+  function bookingLines(){
+    return [
+      'Free 10-minute chat booking',
+      '',
+      'Name: ' + document.getElementById('fName').value.trim(),
+      'Shop: ' + document.getElementById('fShop').value.trim(),
+      'Phone: ' + document.getElementById('fPhone').value.trim(),
+      'Email: ' + (document.getElementById('fEmail').value.trim() || '—'),
+      'Preferred time: ' + fmtDay(selectedDay) + ' at ' + selectedTime + ' (Eastern Time)',
+      'What they want help with: ' + (document.getElementById('fHelp').value.trim() || '—'),
+      '',
+      'Sent from the Untouched booking page.'
+    ].join('\n');
+  }
+  document.getElementById('sendBtn').addEventListener('click', function(){
+    var name = document.getElementById('fName').value.trim();
+    var shop = document.getElementById('fShop').value.trim();
+    var phone = document.getElementById('fPhone').value.trim();
+    if (!selectedDay || !selectedTime) { setErr('Pick a day and a time first.'); return; }
+    if (!name) { setErr('Add your name so Samuel knows who is booking.'); return; }
+    if (!shop) { setErr('Add your shop name.'); return; }
+    if (!phone) { setErr('Add your phone number so Samuel can confirm the chat.'); return; }
+    setErr('');
+    var subject = 'Free 10-minute chat booking — ' + name + ', ' + shop;
+    var body = bookingLines();
+    var mailto = 'mailto:samuelyorke@myuntouched.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    var smsBody = 'Hi Samuel, it\u2019s ' + name + ' from ' + shop + '. Can I book a free 10-minute chat on ' + fmtDay(selectedDay) + ' at ' + selectedTime + ' (Eastern)? My number is ' + phone + '.';
+    document.getElementById('textBtn').href = 'sms:+12899281647?&body=' + encodeURIComponent(smsBody);
+    document.getElementById('donePick').textContent = fmtDay(selectedDay) + ' at ' + selectedTime + ' (Eastern Time) — ' + name + ', ' + shop + '.';
+    document.getElementById('bookCard').style.display = 'none';
+    document.getElementById('doneCard').classList.add('show');
+    document.getElementById('doneCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.location.href = mailto;
+  });
+})();
+</script>
+</body>
+</html>
