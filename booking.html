@@ -1,469 +1,758 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book a free 10-minute chat — Untouched | Small Business Services in Oshawa &amp; Durham Region</title>
-<meta name="description" content="Book a free 10-minute chat with Untouched. We look at your Google page, your reviews and your socials, and show you the 2–3 things we'd fix first. No pitch, no prices on the page — we talk about those on the call.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Book a free 10-minute chat — Untouched</title>
+<meta name="description" content="Book a free 10-minute chat with Untouched. Intro calls 9am–9pm Eastern, every day.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* Copied from the live site (index-no-prices.html) so this page matches it exactly. */
 :root{
   --ink:#0F100D; --ink2:#1A1C17; --line:#2C2F27; --line2:#3A3D33;
   --paper:#F3F0E7; --soft:#C9C6BA; --mute:#A9A79C; --signal:#a78bfa; --fill:#7c3aed; --fill2:#6d28d9;
-  --disp:'Playfair Display', Georgia, 'Times New Roman', serif;
-  --body:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono:'JetBrains Mono', ui-monospace, Menlo, monospace;
-  --head:68px; --max:1200px; --r:20px;
+  --disp:'Bricolage Grotesque','Arial Narrow',system-ui,sans-serif;
+  --body:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --r:20px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--paper);
+  font-family:var(--body);font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
 a{color:var(--signal)}
 a:hover{color:var(--paper)}
 :focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:6px}
-.skip{position:fixed;left:12px;top:calc(var(--head) + 8px);z-index:300;background:var(--fill);color:var(--paper);padding:0;border-radius:999px;font-weight:600;width:2px;height:2px;overflow:hidden;white-space:nowrap}
-.skip:focus{width:auto;height:auto;padding:10px 16px;overflow:visible;white-space:normal}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
-h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.01em;margin:0;line-height:.98;color:var(--paper)}
-h2{font-size:clamp(38px,5.4vw,64px)}
-h3{font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.08}
-p{margin:0}
-.lead{font-size:clamp(18px,1.6vw,20px);color:var(--soft);line-height:1.5;max-width:600px}
-.lead b{color:var(--paper)}
-.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.eyebrow.sig{color:var(--signal)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
-/* buttons — same as the site */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 16px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease}
+/* header */
+header.site{border-bottom:1px solid var(--line);background:rgba(15,16,13,.92)}
+header.site .wrap{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:var(--disp);font-weight:800;font-size:24px;letter-spacing:-.02em;color:var(--paper);text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.logo img{height:34px;width:34px;display:block;flex:none}
+.logo b{color:var(--signal);font-weight:800}
+.head-call{color:var(--soft);text-decoration:none;font-size:15px;font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:0 4px;white-space:nowrap}
+.head-call:hover{color:var(--paper)}
+.head-call span{color:var(--paper)}
+
+/* hero */
+.hero{position:relative;padding:clamp(40px,6vw,72px) 0 34px;overflow:hidden}
+.glow{position:absolute;right:-12vw;top:-24vw;width:58vw;height:58vw;border-radius:50%;background:radial-gradient(closest-side,rgba(124,58,237,.18),transparent 70%);pointer-events:none}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}
+h1{font-family:var(--disp);font-weight:800;letter-spacing:-.035em;line-height:.95;font-size:clamp(44px,7vw,80px);margin:16px 0 18px;max-width:760px}
+h1 em{font-style:normal;color:var(--signal)}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--soft);line-height:1.5;max-width:620px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;font-size:14px;background:var(--ink2);color:var(--soft)}
+.chip b{color:var(--paper);font-weight:600}
+
+/* booking card */
+.book{padding:8px 0 72px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.4vw,40px)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 30px;padding:0}
+.steps li{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);border-radius:999px;padding:7px 15px 7px 8px;font-size:14px;font-weight:600;color:var(--mute)}
+.steps li i{font-style:normal;font-family:var(--mono);font-size:12px;width:24px;height:24px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:var(--line);color:var(--soft)}
+.steps li.on{border-color:var(--fill);color:var(--paper)}
+.steps li.on i{background:var(--fill);color:var(--paper)}
+.steps li.done{color:var(--soft)}
+.steps li.done i{background:var(--fill);color:var(--paper)}
+
+.step-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 20px;margin-bottom:16px}
+h2{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;line-height:1.08;font-size:clamp(24px,2.6vw,30px);margin:0}
+.step-head p{margin:0;color:var(--mute);font-size:15px}
+
+.tzrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px;color:var(--soft);font-size:15px}
+.tzrow label{font-weight:600;color:var(--paper)}
+.tzrow select{
+  min-height:44px;max-width:100%;border-radius:999px;border:1px solid var(--line2);
+  background:var(--ink);color:var(--paper);font:500 15px var(--body);padding:0 38px 0 16px;cursor:pointer;
+}
+.tzrow .note{color:var(--mute)}
+
+/* day + time chips */
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:34px}
+.day{
+  min-height:78px;border-radius:16px;border:1px solid var(--line2);background:transparent;color:var(--paper);
+  font-family:var(--body);cursor:pointer;padding:10px 4px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.day:hover{border-color:var(--signal)}
+.day .dow{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.day .num{font-family:var(--disp);font-weight:800;font-size:24px;line-height:1.05}
+.day .mon{font-size:13px;color:var(--soft)}
+.day[aria-checked="true"]{background:var(--fill);border-color:var(--fill);color:var(--paper)}
+.day[aria-checked="true"] .dow,.day[aria-checked="true"] .mon{color:var(--paper)}
+
+.times{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.time{
+  min-height:52px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--paper);
+  font:600 15px var(--body);cursor:pointer;padding:8px 6px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.25;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.time small{font-weight:500;font-size:12px;color:var(--mute)}
+.time:hover{border-color:var(--signal)}
+.time[aria-checked="true"]{background:var(--fill);border-color:var(--fill);color:var(--paper)}
+.time[aria-checked="true"] small{color:var(--paper)}
+.no-times{color:var(--soft);font-size:16px;margin:0;padding:6px 0 2px}
+
+.continue-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:30px}
+.picked{color:var(--soft);font-size:15px}
+.picked b{color:var(--paper);font-weight:600}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
 .btn:hover{transform:translateY(-2px)}
 .btn-sig{background:var(--fill);color:var(--paper)}
 .btn-sig:hover{background:var(--fill2);color:var(--paper)}
 .btn-ghost{background:transparent;color:var(--paper);border-color:var(--line2)}
 .btn-ghost:hover{border-color:var(--paper);color:var(--paper)}
-.btn-block{width:100%}
-.row-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.linkbtn{background:none;border:0;color:var(--soft);font:600 15px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 2px;min-height:44px}
+.linkbtn:hover{color:var(--paper)}
 
-/* progress + header — same as the site */
-.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:120}
-.progress span{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--fill),var(--signal));transform-origin:0 50%;transform:scaleX(0)}
-header.site{position:sticky;top:0;z-index:100;height:var(--head);background:rgba(15,16,13,.88);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
-header.site.scrolled{border-color:var(--line)}
-header.site .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-size:24px;letter-spacing:-.02em;color:var(--paper);text-decoration:none}
-.logo b{color:var(--signal)}
-.logo:hover{color:var(--paper)}
-.logo img{display:block;height:34px;width:auto}
-nav.main{display:flex;align-items:center;gap:26px}
-nav.main a:not(.btn){color:var(--soft);text-decoration:none;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
-nav.main a:not(.btn):hover,nav.main a.on{color:var(--paper);border-color:var(--fill)}
-nav.main .btn{min-height:44px;padding:0 18px;font-size:15px}
-.menu-btn{display:none;width:44px;height:44px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--paper);align-items:center;justify-content:center;cursor:pointer}
-.mobile-nav{display:none}
-
-/* page */
-.hero{position:relative;padding:clamp(48px,7vw,96px) 0 88px;overflow:hidden}
-.glow{position:absolute;right:-10vw;top:-20vw;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(closest-side,rgba(124,58,237,.18),transparent 70%);pointer-events:none;z-index:-1}
-.hero h1{font-size:clamp(38px,5.4vw,64px);margin:20px 0 24px}
-.hero .lead{margin-bottom:8px}
-.note{color:var(--mute);font-size:14px;margin:0 0 32px}
-.card{background:var(--ink2);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.4vw,44px);margin-bottom:20px}
-.card h2{font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0 0 6px}
-.card p{margin:0 0 18px;color:var(--soft);font-size:15px}
-.step{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--signal);text-transform:uppercase;display:block;margin-bottom:4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:0}
-.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--paper);font:500 15px var(--body);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.chip:hover{border-color:var(--signal)}
-.chip[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:var(--paper)}
-.chip:disabled{opacity:.35;cursor:not-allowed}
-.cal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.cal-title{font:700 20px var(--disp);letter-spacing:-.01em}
-.cal-nav{display:flex;gap:8px}
-.cal-nav button{width:44px;height:44px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--paper);font:600 18px var(--body);cursor:pointer}
-.cal-nav button:hover{border-color:var(--signal);color:var(--signal)}
-.cal-nav button:disabled{opacity:.35;cursor:not-allowed}
-.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.cal-dow{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:center;padding:6px 0}
-.cal-day{min-height:52px;border-radius:14px;border:1px solid var(--line2);background:transparent;color:var(--paper);font:500 15px var(--body);cursor:pointer}
-.cal-day:hover{border-color:var(--signal)}
-.cal-day[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:var(--paper)}
-.cal-day:disabled{opacity:.35;cursor:not-allowed}
-.cal-day.weekend{color:var(--mute)}
-.cal-day.today{border-color:var(--signal)}
-.cal-blank{visibility:hidden}
-label{display:block;font:600 14px var(--body);margin:0 0 6px}
-.field{margin-bottom:16px}
-input,textarea{width:100%;min-height:52px;border:1px solid var(--line2);background:var(--ink);color:var(--paper);padding:0 20px;font:16px var(--body)}
-input{border-radius:999px}
-textarea{border-radius:var(--r);padding:16px 20px;min-height:96px;resize:vertical}
-input::placeholder,textarea::placeholder{color:var(--mute)}
-.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
-.err{display:none;color:#fda4af;font-size:14px;margin:8px 0 0}
+/* details form */
+.summary{
+  border:1px solid rgba(124,58,237,.55);background:rgba(124,58,237,.08);
+  border-radius:18px;padding:18px 20px;margin-bottom:26px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;
+}
+.summary .when{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:-.01em}
+.summary .sub{color:var(--soft);font-size:15px}
+form .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:600;font-size:15px}
+.field label .opt{color:var(--mute);font-weight:500}
+.field input,.field textarea{
+  min-height:52px;border-radius:14px;border:1px solid var(--line2);background:var(--ink);color:var(--paper);
+  font:400 16px var(--body);padding:13px 16px;width:100%;
+}
+.field textarea{min-height:96px;resize:vertical;line-height:1.5}
+.field input::placeholder,.field textarea::placeholder{color:var(--mute)}
+.field input[aria-invalid="true"]{border-color:var(--signal)}
+.err{color:var(--signal);font-size:14px;margin:0;display:none}
 .err.show{display:block}
-.picked{font-size:15px;color:var(--soft);margin:12px 0 0}
-.picked b{color:var(--paper)}
-.done{display:none}
-.done.show{display:block}
-.done h2{font-size:clamp(24px,2.6vw,30px);margin:0 0 8px}
-.done p{color:var(--soft);margin:0 0 16px}
-footer{padding:40px 0 110px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
-footer a{color:var(--soft)}
-@media (max-width:960px){
-  :root{--head:62px}
-  .wrap{padding:0 20px}
-  nav.main{display:none}
-  .menu-btn{display:flex}
-  .mobile-nav{position:fixed;inset:var(--head) 0 auto 0;z-index:99;background:var(--ink);border-bottom:1px solid var(--line);padding:12px 20px 24px;flex-direction:column;gap:4px}
-  .mobile-nav.open{display:flex}
-  .mobile-nav a:not(.btn){color:var(--paper);text-decoration:none;font:700 24px/1 var(--disp);padding:14px 0;border-bottom:1px solid var(--line)}
-  .mobile-nav .btn{margin-top:14px}
-  .hero{padding:48px 0 64px}
-  body{font-size:16px}
+.form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:28px}
+
+/* confirmation */
+.confirm{text-align:left}
+.check{
+  width:64px;height:64px;border-radius:999px;background:var(--fill);
+  display:flex;align-items:center;justify-content:center;margin-bottom:22px;
+}
+.check svg{width:30px;height:30px}
+.confirm h2{font-size:clamp(34px,4.4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.confirm .lead{margin-top:14px}
+.confirm .summary{margin:26px 0}
+.confirm-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.resched{margin-top:26px;color:var(--soft);font-size:16px}
+.resched a{font-weight:600;color:var(--paper);text-underline-offset:3px}
+.resched a:hover{color:var(--signal)}
+
+/* footer */
+footer.site{border-top:1px solid var(--line);padding:34px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;color:var(--mute);font-size:15px}
+footer.site b{color:var(--soft);font-weight:600}
+footer.site a{color:var(--soft);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
+footer.site a:hover{color:var(--paper)}
+
+[hidden]{display:none !important}
+
+@media (max-width:760px){
+  .wrap{padding:0 18px}
+  .head-call .lbl{display:none}
+  .days{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .times{grid-template-columns:repeat(3,minmax(0,1fr))}
+  form .grid{grid-template-columns:minmax(0,1fr)}
+  .continue-row .btn,.form-actions .btn{width:100%}
+  .confirm-actions .btn{flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
+  *{transition:none !important}
+  .btn:hover{transform:none}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"><span id="prog"></span></div>
 
-<header class="site" id="siteHeader">
+<header class="site">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Untouched — back to the site"><img src="untouched-mark.png" alt="Untouched logo" width="34" height="34"><span>UNTOUCHED</span></a>
-    <nav class="main" aria-label="Main">
-      <a href="index.html#full-service">Services</a>
-      <a href="index.html#pricing">Packages</a>
-      <a href="index.html#start">How it starts</a>
-      <a href="index.html#web">Chat assistant</a>
-    </nav>
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+    <a class="logo" href="https://www.myuntouched.com/"><img src="assets/untouched-mark.png" alt=""><span>Untouched<b>.</b></span></a>
+    <a class="head-call" href="tel:+12899281647"><span class="lbl">Call or text&nbsp;</span><span>289-928-1647</span></a>
   </div>
 </header>
-<nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
-  <a href="index.html#full-service">Services</a>
-  <a href="index.html#pricing">Packages</a>
-  <a href="index.html#start">How it starts</a>
-  <a href="index.html#web">Chat assistant</a>
-</nav>
 
-<main id="main">
+<main>
   <section class="hero">
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap">
-      <p class="eyebrow sig">Free 10-minute chat</p>
-      <h1>Book a free 10-minute chat.</h1>
-      <p class="lead">A phone call, 10 minutes. We look at your <b>Google page, your reviews and your socials</b>, and show you the <b>2–3 things we'd fix first</b>. No pitch. You decide from there — free, whether you hire us or not.</p>
-      <p class="note">Our page, chat and text-back run 24/7. Intro calls are at sane hours: pick a day and a time below, then send it. Samuel confirms by text or email within a day. All times are Eastern Time. We talk prices on the call — there are none on this page.</p>
+      <p class="eyebrow">Intro call</p>
+      <h1>Book a free <em>10-minute</em> chat.</h1>
+      <p class="lead">Pick a time that works for you. We&rsquo;ll call you then, hear what&rsquo;s slipping through the cracks, and tell you exactly what we&rsquo;d fix first.</p>
+      <div class="chips">
+        <span class="chip"><b>10 minutes</b> phone call</span>
+        <span class="chip"><b>9am&ndash;9pm Eastern</b> every day, holidays included</span>
+        <span class="chip"><b>Page, chat &amp; text-back</b> run 24/7</span>
+      </div>
+    </div>
+  </section>
 
-      <div class="card" id="bookCard">
-        <span class="step">Step 1 · Pick a day</span>
-        <h2>What day works?</h2>
-        <p>Tap a weekday — flip through the next 3 months to book ahead. Intro calls are closed Saturday and Sunday.</p>
-        <div class="cal-head">
-          <p class="cal-title" id="calTitle"></p>
-          <div class="cal-nav">
-            <button type="button" id="calPrev" aria-label="Previous month">&larr;</button>
-            <button type="button" id="calNext" aria-label="Next month">&rarr;</button>
+  <section class="book">
+    <div class="wrap">
+      <div class="card">
+
+        <ol class="steps" id="steps" aria-label="Booking progress">
+          <li data-step="1" class="on"><i>1</i>Day</li>
+          <li data-step="2"><i>2</i>Time</li>
+          <li data-step="3"><i>3</i>Your details</li>
+        </ol>
+
+        <!-- STEP 1 + 2 : day and time -->
+        <div id="panel-pick">
+          <div class="tzrow">
+            <label for="tz">Your timezone</label>
+            <select id="tz" aria-describedby="tz-note"></select>
+            <span class="note" id="tz-note"></span>
+          </div>
+
+          <div class="step-head">
+            <h2 id="day-heading" tabindex="-1">Pick a day</h2>
+            <p>Next 14 days &middot; open every day</p>
+          </div>
+          <div class="days" id="days" role="radiogroup" aria-label="Choose a day"></div>
+
+          <div class="step-head">
+            <h2 id="time-heading">Pick a time</h2>
+            <p id="time-sub"></p>
+          </div>
+          <div class="times" id="times" role="radiogroup" aria-label="Choose a time"></div>
+          <p class="no-times" id="no-times" hidden>No times available</p>
+
+          <div class="continue-row">
+            <button type="button" class="btn btn-sig" id="to-details" disabled>Continue</button>
+            <span class="picked" id="picked" aria-live="polite"></span>
           </div>
         </div>
-        <div class="cal-grid" id="calGrid" role="group" aria-label="Pick a day"></div>
-        <p class="hint">Greyed-out days are past days or weekends — intro calls are closed Saturday and Sunday.</p>
 
-        <div style="height:24px"></div>
-        <span class="step">Step 2 · Pick a time</span>
-        <h2>What time?</h2>
-        <p>10-minute chats, Monday to Friday, 9:00 AM to 8:30 PM.</p>
-        <div class="chips" id="timeChips" role="group" aria-label="Pick a time"></div>
-        <p class="picked" id="pickedLine" hidden>Your pick: <b id="pickedText"></b></p>
+        <!-- STEP 3 : details -->
+        <div id="panel-details" hidden>
+          <div class="step-head">
+            <h2 id="details-heading" tabindex="-1">Your details</h2>
+            <p>So we know who to call</p>
+          </div>
 
-        <div style="height:24px"></div>
-        <span class="step">Step 3 · Your details</span>
-        <h2>Where do we reach you?</h2>
-        <p>We only use these to confirm your chat.</p>
-        <div class="field">
-          <label for="fName">Your name</label>
-          <input id="fName" type="text" autocomplete="name" placeholder="Your name">
-        </div>
-        <div class="field">
-          <label for="fShop">Shop name</label>
-          <input id="fShop" type="text" autocomplete="organization" placeholder="Your shop">
-        </div>
-        <div class="field">
-          <label for="fPhone">Phone</label>
-          <input id="fPhone" type="tel" autocomplete="tel" placeholder="(289) 555-0100">
-        </div>
-        <div class="field">
-          <label for="fEmail">Email <span style="color:var(--mute);font-weight:400">(optional)</span></label>
-          <input id="fEmail" type="email" autocomplete="email" placeholder="you@yourshop.ca">
-        </div>
-        <div class="field">
-          <label for="fHelp">What do you want help with? <span style="color:var(--mute);font-weight:400">(optional)</span></label>
-          <textarea id="fHelp" placeholder="e.g. Google page is out of date, reviews going unanswered…"></textarea>
-        </div>
-        <p class="err" id="errLine" role="alert"></p>
-        <div class="row-btns">
-          <button class="btn btn-sig btn-block" id="sendBtn" type="button">Send booking by email</button>
-        </div>
-        <p class="hint">Sending opens your email app with the booking already written — just press send. Nothing is stored on this page.</p>
-      </div>
+          <div class="summary">
+            <div>
+              <div class="when" id="summary-when"></div>
+              <div class="sub" id="summary-sub"></div>
+            </div>
+            <button type="button" class="linkbtn" id="change-time">Change time</button>
+          </div>
 
-      <div class="card done" id="doneCard">
-        <h2>Thanks — it's ready to send.</h2>
-        <p id="doneText">Your email app should have opened with the booking already written. Just press send, and Samuel will confirm by text or email within a day.</p>
-        <p><b style="color:var(--paper)" id="donePick"></b></p>
-        <div class="row-btns">
-          <a class="btn btn-sig" id="textBtn" href="#">Text it to Samuel instead</a>
-          <a class="btn btn-ghost" href="tel:+12899281647">Call (289) 928-1647</a>
+          <form id="details-form" novalidate>
+            <div class="grid">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" placeholder="First and last name">
+                <p class="err" id="e-name">Please add your name.</p>
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone number</label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="The number we&rsquo;ll call">
+                <p class="err" id="e-phone">Please add a phone number we can reach you at.</p>
+              </div>
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com">
+                <p class="err" id="e-email">Please add a valid email address.</p>
+              </div>
+              <div class="field">
+                <label for="f-company">Company <span class="opt">(optional)</span></label>
+                <input id="f-company" name="company" type="text" autocomplete="organization" placeholder="Your company name">
+              </div>
+              <div class="field full">
+                <label for="f-fix">What&rsquo;s the #1 thing you want fixed first? <span class="opt">(optional)</span></label>
+                <textarea id="f-fix" name="fix" placeholder="Missed calls, reviews, bookings, invoices&hellip; whatever&rsquo;s costing you most."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-sig" id="confirm-btn">Confirm booking</button>
+              <button type="button" class="linkbtn" id="back-to-times">Back to times</button>
+            </div>
+          </form>
         </div>
-        <p class="hint">By booking you agree to our <a href="legal.html#terms">Terms</a> &amp; <a href="legal.html#privacy">Privacy Policy</a>. This is a free intro chat, no obligation.</p>
-        <p class="hint">If your email app didn't open, email <a href="mailto:samuelyorke@myuntouched.com">samuelyorke@myuntouched.com</a> or text (289) 928-1647 with your name, your shop, and your preferred day and time.</p>
+
+        <!-- CONFIRMATION -->
+        <div id="panel-done" class="confirm" hidden>
+          <div class="check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F3F0E7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          </div>
+          <h2 id="done-heading" tabindex="-1">You&rsquo;re booked.</h2>
+          <p class="lead" id="done-lead"></p>
+
+          <div class="summary">
+            <div>
+              <div class="when" id="done-when"></div>
+              <div class="sub" id="done-sub"></div>
+            </div>
+          </div>
+
+          <div class="confirm-actions">
+            <a class="btn btn-sig" id="gcal" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
+            <button type="button" class="btn btn-ghost" id="ics">Download calendar file (.ics)</button>
+          </div>
+
+          <p class="resched">Need to move it? Text us at <a href="sms:+12899281647">289-928-1647</a> and we&rsquo;ll sort it out.</p>
+          <p class="resched"><button type="button" class="linkbtn" id="book-another">Book another time</button></p>
+        </div>
+
       </div>
     </div>
   </section>
 </main>
 
-<footer>
+<footer class="site">
   <div class="wrap">
-    <span><b style="color:var(--paper)">UNTOUCHED.</b> Small business services, handled. · Oshawa · Durham &amp; the GTA</span>
-    <span>© 2026 Untouched. All rights reserved. <a href="index.html">Back to the site ↑</a></span>
-    <span><a href="https://www.instagram.com/myuntouched_/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/1448886848306420" target="_blank" rel="noopener">Facebook</a></span>
+    <span><b>Untouched</b> &middot; You run the company. We handle everything behind it.</span>
+    <span>Call or text <a href="tel:+12899281647">289-928-1647</a> &middot; Page, chat &amp; text-back run 24/7</span>
   </div>
 </footer>
 
 <script>
 (function(){
-  /* header progress + scrolled border + mobile menu — same as the site */
-  var prog = document.getElementById('prog'), header = document.getElementById('siteHeader');
-  var menuBtn = document.getElementById('menuBtn'), mobileNav = document.getElementById('mobileNav');
-  function onScroll(){
-    var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
-    if (prog) prog.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
-    if (header) header.classList.toggle('scrolled', y > 10);
+  "use strict";
+
+  var ET = "America/Toronto";
+  var OPEN_HOUR = 9;          // 9:00am Eastern
+  var LAST_START = 20 * 60 + 30; // 8:30pm Eastern, last start
+  var STEP_MIN = 30;
+  var CALL_MIN = 10;
+  var NOTICE_MS = 2 * 60 * 60 * 1000; // 2-hour minimum notice
+  var HORIZON_DAYS = 14;
+
+  var detectedTz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || ET;
+  var userTz = detectedTz;
+
+  var days = [];            // [{y,m,d, key}]
+  var selectedDayKey = null;
+  var selectedSlot = null;  // Date (UTC instant)
+  var booked = {};          // slot ISO -> true, removed from availability
+
+  var $ = function(id){ return document.getElementById(id); };
+  var daysEl = $("days"), timesEl = $("times"), noTimesEl = $("no-times");
+  var pickedEl = $("picked"), toDetailsBtn = $("to-details");
+  var tzSelect = $("tz"), tzNote = $("tz-note"), timeSub = $("time-sub");
+
+  /* ---------- timezone helpers ---------- */
+
+  // Offset (ms) of a timezone at a given UTC instant: local wall time minus UTC.
+  function tzOffsetMs(tz, date){
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, hourCycle: "h23",
+      year:"numeric", month:"2-digit", day:"2-digit",
+      hour:"2-digit", minute:"2-digit", second:"2-digit"
+    }).formatToParts(date);
+    var p = {};
+    parts.forEach(function(x){ p[x.type] = x.value; });
+    var asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+    return asUTC - Math.floor(date.getTime() / 1000) * 1000;
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  if (menuBtn && mobileNav) {
-    menuBtn.addEventListener('click', function(){
-      var open = mobileNav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    mobileNav.addEventListener('click', function(e){
-      if (e.target && e.target.tagName === 'A') {
-        mobileNav.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
+
+  // UTC instant for a wall-clock time in a timezone.
+  function zonedToUtc(y, m, d, hh, mm, tz){
+    var guess = Date.UTC(y, m - 1, d, hh, mm);
+    var off = tzOffsetMs(tz, new Date(guess));
+    var utc = guess - off;
+    var off2 = tzOffsetMs(tz, new Date(utc));
+    if (off2 !== off) utc = guess - off2;
+    return new Date(utc);
+  }
+
+  function partsIn(tz, date){
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, hourCycle: "h23",
+      year:"numeric", month:"2-digit", day:"2-digit"
+    }).formatToParts(date);
+    var p = {};
+    parts.forEach(function(x){ p[x.type] = +x.value; });
+    return p;
+  }
+
+  function fmtTime(date, tz){
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, hour: "numeric", minute: "2-digit", hour12: true
+    }).format(date).replace(/\s/g, "").toLowerCase();
+  }
+
+  function fmtDayLong(date, tz){
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, weekday: "long", month: "long", day: "numeric"
+    }).format(date);
+  }
+
+  function tzShortName(tz, date){
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: tz, timeZoneName: "short"
+      }).formatToParts(date || new Date());
+      for (var i = 0; i < parts.length; i++){
+        if (parts[i].type === "timeZoneName") return parts[i].value;
       }
-    });
+    } catch(e){}
+    return tz;
   }
 
-  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  var SLOT_START_MIN = 9 * 60;      /* 9:00 AM */
-  var SLOT_END_MIN = 20 * 60 + 30;  /* last start 8:30 PM */
-  var SLOT_STEP_MIN = 30;
-
-  var timeChips = document.getElementById('timeChips');
-  var pickedLine = document.getElementById('pickedLine');
-  var pickedText = document.getElementById('pickedText');
-  var errLine = document.getElementById('errLine');
-  var selectedDay = null;   /* Date at midnight */
-  var selectedTime = null;  /* '10:30 AM' */
-
-  function fmtDay(d){
-    return DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate();
-  }
-  function fmtTime(mins){
-    var h = Math.floor(mins / 60), m = mins % 60;
-    var ap = h >= 12 ? 'PM' : 'AM';
-    var hh = h % 12; if (hh === 0) hh = 12;
-    return hh + ':' + (m < 10 ? '0' + m : m) + ' ' + ap;
-  }
-  function sameDay(a, b){
-    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-  }
-  function updatePicked(){
-    if (selectedDay && selectedTime) {
-      pickedText.textContent = fmtDay(selectedDay) + ' at ' + selectedTime + ' (Eastern Time)';
-      pickedLine.hidden = false;
-    } else {
-      pickedLine.hidden = true;
-    }
-  }
-  function setErr(msg){
-    errLine.textContent = msg || '';
-    errLine.classList.toggle('show', !!msg);
+  function prettyTz(tz){
+    return tz.replace(/_/g, " ");
   }
 
-  /* --- Calendar: flip through the current month + next 2 months, weekdays only --- */
-  var now = new Date();
-  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  var MIN_MONTH = new Date(today.getFullYear(), today.getMonth(), 1);
-  var MAX_MONTH = new Date(today.getFullYear(), today.getMonth() + 2, 1);
-  var viewYear = today.getFullYear(), viewMonth = today.getMonth();
-  var calGrid = document.getElementById('calGrid');
-  var calTitle = document.getElementById('calTitle');
-  var calPrev = document.getElementById('calPrev');
-  var calNext = document.getElementById('calNext');
-  function dayHasSlots(d){
-    if (sameDay(d, now)) {
-      var nowMin = now.getHours() * 60 + now.getMinutes();
-      return nowMin < SLOT_END_MIN - 30;
-    }
-    return true;
-  }
-  function renderCalendar(){
-    calTitle.textContent = MONTHS[viewMonth] + ' ' + viewYear;
-    calPrev.disabled = (viewYear === MIN_MONTH.getFullYear() && viewMonth === MIN_MONTH.getMonth());
-    calNext.disabled = (viewYear === MAX_MONTH.getFullYear() && viewMonth === MAX_MONTH.getMonth());
-    calGrid.innerHTML = '';
-    ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function(dow){
-      var h = document.createElement('div');
-      h.className = 'cal-dow';
-      h.textContent = dow;
-      calGrid.appendChild(h);
-    });
-    var first = new Date(viewYear, viewMonth, 1);
-    var startCol = (first.getDay() + 6) % 7; /* Monday-first grid */
-    for (var i = 0; i < startCol; i++) {
-      var blank = document.createElement('div');
-      blank.className = 'cal-blank';
-      calGrid.appendChild(blank);
-    }
-    var daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-    for (var day = 1; day <= daysInMonth; day++) {
-      (function(dayNum){
-        var d = new Date(viewYear, viewMonth, dayNum);
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'cal-day';
-        b.textContent = dayNum;
-        b.setAttribute('aria-pressed', (selectedDay && sameDay(d, selectedDay)) ? 'true' : 'false');
-        b.setAttribute('aria-label', fmtDay(d));
-        var dow = d.getDay();
-        var weekend = (dow === 0 || dow === 6);
-        if (weekend) b.classList.add('weekend');
-        if (sameDay(d, today)) b.classList.add('today');
-        if (d < today || weekend || !dayHasSlots(d)) {
-          b.disabled = true;
-          b.title = weekend ? 'Closed Saturday and Sunday' : (d < today ? 'Past day' : 'No times left today');
-        }
-        b.addEventListener('click', function(){
-          Array.prototype.forEach.call(calGrid.querySelectorAll('.cal-day'), function(c){ c.setAttribute('aria-pressed','false'); });
-          b.setAttribute('aria-pressed','true');
-          selectedDay = d;
-          buildTimes();
-          updatePicked();
-          setErr('');
-        });
-        calGrid.appendChild(b);
-      })(day);
+  /* ---------- build the 14 days (Eastern calendar) ---------- */
+
+  function buildDays(){
+    var today = partsIn(ET, new Date());
+    days = [];
+    for (var i = 0; i < HORIZON_DAYS; i++){
+      var base = new Date(Date.UTC(today.year, today.month - 1, today.day + i, 12));
+      var y = base.getUTCFullYear(), m = base.getUTCMonth() + 1, d = base.getUTCDate();
+      days.push({ y:y, m:m, d:d, key:y + "-" + m + "-" + d, noon: zonedToUtc(y, m, d, 12, 0, ET) });
     }
   }
-  calPrev.addEventListener('click', function(){
-    if (viewMonth === 0) { viewMonth = 11; viewYear--; } else { viewMonth--; }
-    renderCalendar();
-  });
-  calNext.addEventListener('click', function(){
-    if (viewMonth === 11) { viewMonth = 0; viewYear++; } else { viewMonth++; }
-    renderCalendar();
-  });
-  renderCalendar();
-  /* pre-select the first bookable weekday in the current month so times show right away */
-  (function(){
-    var d = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-    var last = new Date(today.getFullYear(), today.getMonth() + 1, 0);
-    while (d <= last) {
-      var dow = d.getDay();
-      if (dow !== 0 && dow !== 6 && dayHasSlots(d)) {
-        selectedDay = d;
-        buildTimes();
+
+  // Available start times for a day: 9:00am–8:30pm Eastern every 30 minutes,
+  // at least 2 hours from now, minus anything already booked.
+  // Unavailable times are simply not returned, so they never render.
+  function availableSlots(day){
+    var cutoff = Date.now() + NOTICE_MS;
+    var out = [];
+    for (var mins = OPEN_HOUR * 60; mins <= LAST_START; mins += STEP_MIN){
+      var slot = zonedToUtc(day.y, day.m, day.d, Math.floor(mins / 60), mins % 60, ET);
+      if (slot.getTime() < cutoff) continue;
+      if (booked[slot.toISOString()]) continue;
+      out.push(slot);
+    }
+    return out;
+  }
+
+  function currentDay(){
+    for (var i = 0; i < days.length; i++){
+      if (days[i].key === selectedDayKey) return days[i];
+    }
+    return days[0];
+  }
+
+  /* ---------- rendering ---------- */
+
+  function renderDays(){
+    daysEl.innerHTML = "";
+    days.forEach(function(day){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "day";
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", day.key === selectedDayKey ? "true" : "false");
+      btn.setAttribute("aria-label", fmtDayLong(day.noon, ET));
+      var dow = new Intl.DateTimeFormat("en-US", { timeZone: ET, weekday: "short" }).format(day.noon);
+      var mon = new Intl.DateTimeFormat("en-US", { timeZone: ET, month: "short" }).format(day.noon);
+      btn.innerHTML = '<span class="dow"></span><span class="num"></span><span class="mon"></span>';
+      btn.children[0].textContent = dow;
+      btn.children[1].textContent = day.d;
+      btn.children[2].textContent = mon;
+      btn.addEventListener("click", function(){
+        selectedDayKey = day.key;
+        selectedSlot = null;
+        renderDays();
+        renderTimes();
         updatePicked();
-        Array.prototype.forEach.call(calGrid.querySelectorAll('.cal-day'), function(c){
-          if (c.textContent === String(d.getDate())) c.setAttribute('aria-pressed','true');
-        });
-        return;
+      });
+      daysEl.appendChild(btn);
+    });
+  }
+
+  function renderTimes(){
+    var day = currentDay();
+    var slots = availableSlots(day);
+    timesEl.innerHTML = "";
+    var dual = userTz !== ET;
+
+    timeSub.textContent = fmtDayLong(day.noon, ET) +
+      (dual ? " · your time first, Eastern underneath" : " · Eastern time");
+
+    if (!slots.length){
+      noTimesEl.hidden = false;
+      timesEl.hidden = true;
+      return;
+    }
+    noTimesEl.hidden = true;
+    timesEl.hidden = false;
+
+    slots.forEach(function(slot){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "time";
+      btn.setAttribute("role", "radio");
+      var isSel = selectedSlot && selectedSlot.getTime() === slot.getTime();
+      btn.setAttribute("aria-checked", isSel ? "true" : "false");
+
+      var main = document.createElement("span");
+      main.textContent = fmtTime(slot, userTz);
+      btn.appendChild(main);
+
+      if (dual){
+        var sub = document.createElement("small");
+        sub.textContent = fmtTime(slot, ET) + " Eastern";
+        btn.appendChild(sub);
+        btn.setAttribute("aria-label",
+          fmtTime(slot, userTz) + " your time, " + fmtTime(slot, ET) + " Eastern");
+      } else {
+        btn.setAttribute("aria-label", fmtTime(slot, ET) + " Eastern");
       }
-      d.setDate(d.getDate() + 1);
-    }
-  })();
 
-  /* --- Times: 9:00 AM – 8:30 PM, every 30 min --- */
-  function buildTimes(){
-    timeChips.innerHTML = '';
-    selectedTime = null;
-    var isToday = selectedDay && sameDay(selectedDay, now);
-    var nowMin = now.getHours() * 60 + now.getMinutes();
-    for (var m = SLOT_START_MIN; m <= SLOT_END_MIN; m += SLOT_STEP_MIN) {
-      if (isToday && m <= nowMin + 30) continue;
-      (function(mins){
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'chip';
-        b.setAttribute('aria-pressed', 'false');
-        b.textContent = fmtTime(mins);
-        b.addEventListener('click', function(){
-          Array.prototype.forEach.call(timeChips.children, function(c){ c.setAttribute('aria-pressed','false'); });
-          b.setAttribute('aria-pressed','true');
-          selectedTime = fmtTime(mins);
-          updatePicked();
-          setErr('');
-        });
-        timeChips.appendChild(b);
-      })(m);
-    }
-    if (!timeChips.children.length) {
-      var p = document.createElement('p');
-      p.className = 'hint';
-      p.textContent = 'No times left that day — pick another day.';
-      timeChips.appendChild(p);
-    }
+      btn.addEventListener("click", function(){
+        selectedSlot = slot;
+        renderTimes();
+        updatePicked();
+      });
+      timesEl.appendChild(btn);
+    });
   }
-  /* pre-select happens in the calendar block above, so times show right away */
 
-  /* --- Send --- */
-  function bookingLines(){
-    return [
-      'Free 10-minute chat booking',
-      '',
-      'Name: ' + document.getElementById('fName').value.trim(),
-      'Shop: ' + document.getElementById('fShop').value.trim(),
-      'Phone: ' + document.getElementById('fPhone').value.trim(),
-      'Email: ' + (document.getElementById('fEmail').value.trim() || '—'),
-      'Preferred time: ' + fmtDay(selectedDay) + ' at ' + selectedTime + ' (Eastern Time)',
-      'What they want help with: ' + (document.getElementById('fHelp').value.trim() || '—'),
-      '',
-      'Sent from the Untouched booking page.'
-    ].join('\n');
+  function slotSummary(slot){
+    var dual = userTz !== ET;
+    var when = fmtDayLong(slot, ET) + " at " + fmtTime(slot, ET) + " Eastern";
+    var sub = CALL_MIN + "-minute phone call · we call you";
+    if (dual){
+      sub = fmtTime(slot, userTz) + " your time (" + prettyTz(userTz) + ") · " + sub;
+    }
+    return { when: when, sub: sub };
   }
-  document.getElementById('sendBtn').addEventListener('click', function(){
-    var name = document.getElementById('fName').value.trim();
-    var shop = document.getElementById('fShop').value.trim();
-    var phone = document.getElementById('fPhone').value.trim();
-    if (!selectedDay || !selectedTime) { setErr('Pick a day and a time first.'); return; }
-    if (!name) { setErr('Add your name so Samuel knows who is booking.'); return; }
-    if (!shop) { setErr('Add your shop name.'); return; }
-    if (!phone) { setErr('Add your phone number so Samuel can confirm the chat.'); return; }
-    setErr('');
-    var subject = 'Free 10-minute chat booking — ' + name + ', ' + shop;
-    var body = bookingLines();
-    var mailto = 'mailto:samuelyorke@myuntouched.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    var smsBody = 'Hi Samuel, it\u2019s ' + name + ' from ' + shop + '. Can I book a free 10-minute chat on ' + fmtDay(selectedDay) + ' at ' + selectedTime + ' (Eastern)? My number is ' + phone + '.';
-    document.getElementById('textBtn').href = 'sms:+12899281647?&body=' + encodeURIComponent(smsBody);
-    document.getElementById('donePick').textContent = fmtDay(selectedDay) + ' at ' + selectedTime + ' (Eastern Time) — ' + name + ', ' + shop + '.';
-    document.getElementById('bookCard').style.display = 'none';
-    document.getElementById('doneCard').classList.add('show');
-    document.getElementById('doneCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    window.location.href = mailto;
+
+  function updatePicked(){
+    if (selectedSlot){
+      var s = slotSummary(selectedSlot);
+      pickedEl.innerHTML = "";
+      var b = document.createElement("b");
+      b.textContent = s.when;
+      pickedEl.appendChild(b);
+      toDetailsBtn.disabled = false;
+    } else {
+      pickedEl.textContent = "";
+      toDetailsBtn.disabled = true;
+    }
+    setStep(selectedSlot ? 2 : 1);
+  }
+
+  function setStep(n){
+    var items = document.querySelectorAll("#steps li");
+    items.forEach(function(li){
+      var s = +li.getAttribute("data-step");
+      li.classList.toggle("on", s === n);
+      li.classList.toggle("done", s < n);
+      if (s === n) li.setAttribute("aria-current", "step");
+      else li.removeAttribute("aria-current");
+    });
+  }
+
+  function showPanel(name){
+    $("panel-pick").hidden = name !== "pick";
+    $("panel-details").hidden = name !== "details";
+    $("panel-done").hidden = name !== "done";
+    $("steps").hidden = name === "done";
+  }
+
+  /* ---------- timezone picker ---------- */
+
+  function initTzPicker(){
+    var zones = [
+      "America/Toronto","America/Halifax","America/St_Johns","America/Winnipeg",
+      "America/Edmonton","America/Vancouver","America/New_York","America/Chicago",
+      "America/Denver","America/Phoenix","America/Los_Angeles","America/Anchorage",
+      "Pacific/Honolulu","Europe/London","Europe/Paris","Asia/Dubai","Asia/Kolkata",
+      "Asia/Singapore","Asia/Tokyo","Australia/Sydney","Pacific/Auckland","UTC"
+    ];
+    if (zones.indexOf(detectedTz) === -1) zones.unshift(detectedTz);
+    zones.forEach(function(z){
+      var opt = document.createElement("option");
+      opt.value = z;
+      opt.textContent = prettyTz(z) + " (" + tzShortName(z) + ")";
+      tzSelect.appendChild(opt);
+    });
+    tzSelect.value = userTz;
+    updateTzNote();
+    tzSelect.addEventListener("change", function(){
+      userTz = tzSelect.value;
+      updateTzNote();
+      renderTimes();
+      updatePicked();
+    });
+  }
+
+  function updateTzNote(){
+    tzNote.textContent = userTz === ET
+      ? "Times below are Eastern."
+      : "Times below show your time first, Eastern underneath.";
+  }
+
+  var BOOKING_API = "https://script.google.com/macros/s/AKfycbyTiK3Zk0tR-cWQZQrrs0jeqDIDbIixAOMkXkrM8BaD13D8ESwNoGIUaoey0LxU6fPH/exec";
+  window.__setBookingApi=function(u){BOOKING_API=u;};
+  function refreshBooked(day){
+    if(!BOOKING_API) return Promise.resolve();
+    var d=day.toISOString().slice(0,10);
+    return fetch(BOOKING_API+"?action=slots&date="+d).then(function(r){return r.json();}).then(function(j){
+      (j.booked||[]).forEach(function(t){booked[t]=true;});
+    }).catch(function(){});
+  }
+  /* ---------- flow ---------- */
+
+  toDetailsBtn.addEventListener("click", function(){
+    if (!selectedSlot) return;
+    var s = slotSummary(selectedSlot);
+    $("summary-when").textContent = s.when;
+    $("summary-sub").textContent = s.sub;
+    showPanel("details");
+    setStep(3);
+    $("details-heading").focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
+
+  function backToPick(){
+    showPanel("pick");
+    renderTimes();
+    updatePicked();
+    $("day-heading").focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $("change-time").addEventListener("click", backToPick);
+  $("back-to-times").addEventListener("click", backToPick);
+
+  function setErr(inputId, errId, bad){
+    $(inputId).setAttribute("aria-invalid", bad ? "true" : "false");
+    $(errId).classList.toggle("show", bad);
+    return !bad;
+  }
+
+  $("details-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    if (!selectedSlot){ backToPick(); return; }
+
+    var name = $("f-name").value.trim();
+    var phone = $("f-phone").value.trim();
+    var email = $("f-email").value.trim();
+
+    var ok = true;
+    ok = setErr("f-name", "e-name", name.length < 2) && ok;
+    ok = setErr("f-phone", "e-phone", phone.replace(/\D/g, "").length < 7) && ok;
+    ok = setErr("f-email", "e-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+    if (!ok){
+      var firstBad = document.querySelector('[aria-invalid="true"]');
+      if (firstBad) firstBad.focus();
+      return;
+    }
+
+    booked[selectedSlot.toISOString()] = true;
+    var payload={action:"book",start:selectedSlot.toISOString(),name:name,phone:phone,email:email,fix:($("f-fix")?$("f-fix").value:"")};
+    if(BOOKING_API){
+      fetch(BOOKING_API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).catch(function(){});
+    } else {
+      var body=encodeURIComponent("Intro call request\nWhen: "+selectedSlot.toString()+"\nName: "+name+"\nPhone: "+phone+"\nEmail: "+email);
+      window.location.href="mailto:samuelyorke@myuntouched.com?subject="+encodeURIComponent("Intro call booking")+"&body="+body;
+    }
+
+    var s = slotSummary(selectedSlot);
+    var firstName = name.split(/\s+/)[0];
+    $("done-lead").textContent =
+      "Thanks, " + firstName + ". We’ll call you at " + phone +
+      " at your booked time. Keep your phone handy — it’s a quick one.";
+    $("done-when").textContent = s.when;
+    $("done-sub").textContent = s.sub;
+
+    var end = new Date(selectedSlot.getTime() + CALL_MIN * 60 * 1000);
+    $("gcal").href = googleCalUrl(selectedSlot, end);
+
+    showPanel("done");
+    $("done-heading").focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  $("book-another").addEventListener("click", function(){
+    selectedSlot = null;
+    $("details-form").reset();
+    showPanel("pick");
+    renderDays();
+    renderTimes();
+    updatePicked();
+    $("day-heading").focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* ---------- calendar links ---------- */
+
+  function stampUTC(date){
+    return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  }
+
+  function googleCalUrl(start, end){
+    var params = new URLSearchParams({
+      action: "TEMPLATE",
+      text: "Untouched — intro call",
+      dates: stampUTC(start) + "/" + stampUTC(end),
+      details: "Your free 10-minute intro chat with Untouched. We’ll call you at the number you booked with. Need to move it? Text 289-928-1647.",
+      location: "Phone call"
+    });
+    return "https://calendar.google.com/calendar/render?" + params.toString();
+  }
+
+  $("ics").addEventListener("click", function(){
+    if (!selectedSlot) return;
+    var end = new Date(selectedSlot.getTime() + CALL_MIN * 60 * 1000);
+    var lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Untouched//Booking//EN",
+      "BEGIN:VEVENT",
+      "UID:" + selectedSlot.getTime() + "@myuntouched.com",
+      "DTSTAMP:" + stampUTC(new Date()),
+      "DTSTART:" + stampUTC(selectedSlot),
+      "DTEND:" + stampUTC(end),
+      "SUMMARY:Untouched — intro call",
+      "DESCRIPTION:Your free 10-minute intro chat with Untouched. We’ll call you at the number you booked with. Need to move it? Text 289-928-1647.",
+      "LOCATION:Phone call",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ];
+    var blob = new Blob([lines.join("\r\n")], { type: "text/calendar" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "untouched-intro-call.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  });
+
+  /* ---------- init ---------- */
+
+  buildDays();
+  // Start on the first day that still has a bookable time.
+  selectedDayKey = days[0].key;
+  for (var i = 0; i < days.length; i++){
+    if (availableSlots(days[i]).length){ selectedDayKey = days[i].key; break; }
+  }
+  initTzPicker();
+  renderDays();
+  renderTimes();
+  updatePicked();
 })();
 </script>
-<p style="text-align:center;padding:18px"><a href="legal.html" style="color:#a78bfa">Privacy · Terms · Refunds · Accessibility</a></p>
 </body>
 </html>
